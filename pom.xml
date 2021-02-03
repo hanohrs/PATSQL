@@ -15,7 +15,7 @@
 		<profile>
 			<id>testall</id>
 			<properties>
-				<excludedTag></excludedTag>
+				<excludedTag/>
 			</properties>
 		</profile>
 	</profiles>
