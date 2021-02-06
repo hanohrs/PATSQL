@@ -1,17 +1,6 @@
 package patsql.generator.sql;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import org.hibernate.engine.jdbc.internal.BasicFormatterImpl;
-
 import patsql.entity.table.AggColSchema;
 import patsql.entity.table.Cell;
 import patsql.entity.table.ColSchema;
@@ -62,6 +51,16 @@ import patsql.ra.predicate.TruePred;
 import patsql.ra.predicate.UnaryOp;
 import patsql.ra.predicate.UnaryPred;
 import patsql.ra.util.RAUtils;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class SQLUtil {
 
@@ -199,8 +198,7 @@ public class SQLUtil {
 			SQLizeState ret = generateSQLizeState(child);
 
 			for (WinColSchema wcs : win.cols) {
-				Optional<QColumn> srcCol = wcs.src.map(s -> ret.idToQColumn.get(s.id));
-				assert !srcCol.isPresent() || srcCol.get() != null;
+				Optional<QColumn> srcCol = wcs.getSrc().map(s -> ret.idToQColumn.get(s.id));
 
 				List<QColumn> partCols = new ArrayList<>();
 				for (ColSchema colSchema : wcs.partKey.colSchemas) {
