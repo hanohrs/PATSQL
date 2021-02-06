@@ -279,7 +279,7 @@ public class ScalabilityTest {
 		for (int i = 0; i < table.height(); i++) {
 			List<String> cells = new ArrayList<>();
 			for (Cell r : table.row(i))
-				cells.add(r.value);
+				cells.add(r.value());
 			ret.append(String.join(", ", cells));
 			ret.append("\n");
 		}
