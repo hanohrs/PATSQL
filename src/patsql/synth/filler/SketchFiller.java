@@ -1,10 +1,5 @@
 package patsql.synth.filler;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-
 import patsql.entity.synth.Example;
 import patsql.entity.synth.SynthOption;
 import patsql.ra.operator.RAOperator;
@@ -25,6 +20,10 @@ import patsql.synth.filler.strategy.SortExact;
 import patsql.synth.filler.strategy.SortUnknown;
 import patsql.synth.filler.strategy.WindowPrune;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Stack;
 import java.util.TreeMap;
 
@@ -94,7 +93,7 @@ public class SketchFiller {
 				long dur = (System.nanoTime() - startDebug) / 1000000;
 				String str = String.format("%10d ms", dur);
 				System.out.println(str + " " + worklist.size() + " " + t.kind);
-				Debug.Time.register(t.kind, id2constraintMap.get(targetId), dur);
+				Debug.register(t.kind, id2constraintMap.get(targetId), dur);
 			}
 
 			if (worklist.isEmpty()) {

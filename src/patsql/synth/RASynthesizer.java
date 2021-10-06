@@ -123,7 +123,7 @@ public class RASynthesizer implements Callable<RAOperator> {
 					program = RAOptimizer.optimize(program);
 					if (Debug.isDebugMode) {
 						long dur = (System.nanoTime() - startDebug) / 1000000;
-						Debug.Time.doneSynth(dur);
+						Debug.doneSynth(dur);
 					}
 					return program;
 				}
@@ -144,7 +144,7 @@ public class RASynthesizer implements Callable<RAOperator> {
 
 		if (Debug.isDebugMode) {
 			long dur = (System.nanoTime() - startDebug) / 1000000;
-			Debug.Time.doneSynth(dur);
+			Debug.doneSynth(dur);
 		}
 		return ret;
 	}
