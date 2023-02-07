@@ -4,8 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import patsql.entity.table.BitTable;
 import patsql.entity.table.Cell;
 import patsql.entity.table.ColSchema;
+import patsql.entity.table.LeftJoinedBitTable;
 import patsql.entity.table.Table;
 import patsql.entity.table.Type;
 import patsql.ra.predicate.JoinCond;
@@ -29,20 +31,14 @@ class LeftJoinTest {
 		table2.addRow(new Cell("B", Type.Str));
 		table2.addRow(new Cell("A", Type.Str));
 
-		LeftJoin program = new LeftJoin(//
-				new BaseTable("table1"), //
-				new BaseTable("table2"), //
-				new JoinCond(new JoinKeyPair(c1, c2)) //
-		);
+		JoinCond cond = new JoinCond(new JoinKeyPair(c1, c2));
 
-		TableEnv env = new TableEnv();
-		env.put("table1", table1);
-		env.put("table2", table2);
+		BitTable bitTable1 = new BitTable(table1);
+		BitTable bitTable2 = new BitTable(table2);
+		LeftJoinedBitTable joined = bitTable1.leftJoin(bitTable2, cond);
 
-		Table result = program.eval(env);
-
-		assertEquals(2, result.width());
-		assertEquals(4, result.height());
+		assertEquals(2, joined.width());
+		assertEquals(4, joined.height());
 	}
 
 	@Test
@@ -65,23 +61,17 @@ class LeftJoinTest {
 		table2.addRow(new Cell("B", Type.Str), new Cell("Y", Type.Str), new Cell("06", Type.Str));
 		table2.addRow(new Cell("D", Type.Str), new Cell("Y", Type.Str), new Cell("08", Type.Str));
 
-		LeftJoin program = new LeftJoin(//
-				new BaseTable("table1"), //
-				new BaseTable("table2"), //
-				new JoinCond(//
-						new JoinKeyPair(c2, c4), //
-						new JoinKeyPair(c1, c3) //
-				) //
+		JoinCond cond = new JoinCond(
+				new JoinKeyPair(c2, c4),
+				new JoinKeyPair(c1, c3)
 		);
 
-		TableEnv env = new TableEnv();
-		env.put("table1", table1);
-		env.put("table2", table2);
+		BitTable bitTable1 = new BitTable(table1);
+		BitTable bitTable2 = new BitTable(table2);
+		LeftJoinedBitTable joined = bitTable1.leftJoin(bitTable2, cond);
 
-		Table result = program.eval(env);
-
-		assertEquals(5, result.width());
-		assertEquals(4, result.height());
+		assertEquals(5, joined.width());
+		assertEquals(4, joined.height());
 	}
 
 }

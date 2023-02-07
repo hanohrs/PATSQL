@@ -6,7 +6,9 @@ import java.util.List;
 import patsql.entity.synth.Example;
 import patsql.entity.synth.SynthOption;
 import patsql.entity.table.AggColSchema;
+import patsql.entity.table.BitTable;
 import patsql.entity.table.ColSchema;
+import patsql.entity.table.LeftJoinedBitTable;
 import patsql.entity.table.Table;
 import patsql.entity.table.agg.Agg;
 import patsql.ra.operator.LeftJoin;
@@ -15,7 +17,7 @@ import patsql.ra.operator.RAOperator;
 import patsql.ra.predicate.JoinCond;
 import patsql.ra.predicate.JoinKeyPair;
 import patsql.synth.filler.FillingConstraint;
-import patsql.synth.filler.TableMemo;
+import patsql.synth.filler.RowSearch;
 
 public class LeftJoinPrune implements FillingStrategy {
 
@@ -39,14 +41,14 @@ public class LeftJoinPrune implements FillingStrategy {
 		LeftJoin target = (LeftJoin) sketch;
 
 		Table outTable = example.output;
-		Table tmpTableL = target.childL.eval(example.tableEnv());
-		Table tmpTableR = target.childR.eval(example.tableEnv());
+		BitTable tmpTableL = new BitTable(target.childL.eval(example.tableEnv()));
+		BitTable tmpTableR = new BitTable(target.childR.eval(example.tableEnv()));
 
 		// NOTE: Pruning with TRUE condition is not needed here. If null values are
 		// contained in the output table and the intermediate table doesn't contain
 		// any nulls, the pruning by SET doesn't work.
 
-		TableMemo memo = new TableMemo();
+		RowSearch.BitSetMemo memo = new RowSearch.BitSetMemo();
 		// TODO: For now, only a single key matching is supported.
 		List<RAOperator> ret = new ArrayList<>();
 		for (ColSchema left : tmpTableL.schema()) {
@@ -58,8 +60,8 @@ public class LeftJoinPrune implements FillingStrategy {
 				JoinKeyPair keyPair = new JoinKeyPair(left, right);
 
 				JoinCond cond = new JoinCond(keyPair);
-				Table result = tmpTableL.leftJoin(tmpTableR, cond);
-				if (!isPruned(result, outTable) && memo.lookup(result)) {
+				LeftJoinedBitTable result = tmpTableL.leftJoin(tmpTableR, cond);
+				if (!isPruned(result, outTable) && memo.lookup(result.rowBits)) {
 					LeftJoin clone = target.clone();
 					clone.condition = cond;
 					ret.add(clone);
@@ -69,7 +71,7 @@ public class LeftJoinPrune implements FillingStrategy {
 		return ret;
 	}
 
-	private boolean isPruned(Table result, Table outTable) {
+	private boolean isPruned(BitTable result, Table outTable) {
 		return constraint.isPruned(result, outTable);
 	}
 

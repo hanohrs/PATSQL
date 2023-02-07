@@ -164,7 +164,7 @@ public class RowSearch {
 		return sb.toString();
 	}
 
-	public class BitSetMemo {
+	public static class BitSetMemo {
 		private Set<BitSet> memo = new HashSet<>();
 
 		public boolean lookup(BitSet bits) {

@@ -91,6 +91,17 @@ public class BitTable {
 		return ret;
 	}
 
+	public LeftJoinedBitTable leftJoin(BitTable other, Predicate pred) {
+		// concatenate table arrays.
+		Table[] tbls = new Table[tables.length + other.tables.length];
+		System.arraycopy(tables, 0, tbls, 0, tables.length);
+		System.arraycopy(other.tables, 0, tbls, tables.length, other.tables.length);
+
+		BitTable joined = join(other);
+		BitTable selected = joined.selection(pred);
+		return new LeftJoinedBitTable(tbls, selected.rowBits, tables.length);
+	}
+
 	private void foreach(RowVisitor visitor) {
 		Accessor acc = new Accessor(tables);
 		while (true) {
