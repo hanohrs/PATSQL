@@ -10,8 +10,8 @@ You can try a synthesis on [our demonstration page](https://naist-se.github.io/p
 
 ## Requirements
 The code is written in Java as an Eclipse project. Maven is also required to manage dependencies and build the project.
-- JDK 15
-- Maven 3.6.3 or later
+- JDK 25
+- Maven 3.9.0 or later
 
 ## Contents
 - `src`  - source code.
